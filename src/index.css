@@ -1,13 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+:root {
+  --superhands-orange: #F97316;
+  --superhands-dark: #0D0D0D;
+  --superhands-card: #1A1A1A;
+  --superhands-border: #2A2A2A;
+  --gmail-bg: #F6F8FC;
+  --text-primary: #202124;
+  --text-secondary: #5F6368;
+  --text-light: #9CA3AF;
+}
+
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background: white;
-  color: #333;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--gmail-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
 }
 
 .app {
@@ -16,124 +30,309 @@ body {
   flex-direction: column;
 }
 
-.onboarding-callouts {
-  position: fixed;
-  top: 40px;
-  left: 0;
-  right: 0;
+/* Gmail Header */
+.gmail-header {
   display: flex;
-  gap: 12px;
-  padding: 12px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: white;
+  border-bottom: 1px solid #E0E0E0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-.onboarding-callouts .callout-left {
-  margin-right: auto;
-}
-
-.onboarding-callouts .callout-right {
-  margin-left: auto;
-}
-
-.callout {
+.gmail-logo {
   display: flex;
-  flex-direction: column;
-  padding: 12px 16px;
-  background: #3d3d3d;
-  border: 1px solid #4a4a4a;
-  border-radius: 8px;
-  text-align: center;
-  min-width: 120px;
-  max-width: 160px;
-  animation: float 3s ease-in-out infinite;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 500;
+  color: #5F6368;
 }
 
-.callout:nth-child(2) {
-  animation-delay: 0.5s;
-}
-
-.callout:nth-child(3) {
-  animation-delay: 1s;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-.callout-title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #666;
-  margin-bottom: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.callout-text {
-  font-size: 0.875rem;
-  color: #fff;
-}
-
-.callout-left,
-.callout-right {
-  position: relative;
-}
-
-.callout-center {
-  position: relative;
-  margin: 0 auto;
-}
-
-.callout-arrow {
-  position: absolute;
-  top: -8px;
-  width: 0;
-  height: 0;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-bottom: 8px solid #4a4a4a;
-}
-
-.callout-arrow::after {
-  content: '';
-  position: absolute;
-  top: 1px;
-  left: -7px;
-  width: 0;
-  height: 0;
-  border-left: 7px solid transparent;
-  border-right: 7px solid transparent;
-  border-bottom: 7px solid #3d3d3d;
-}
-
-.callout-arrow-left {
-  left: 20px;
-}
-
-.callout-arrow-center {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.callout-arrow-right {
-  right: 20px;
-}
-
-.main-content {
-  flex: 1;
+.gmail-actions {
   display: flex;
-  flex-direction: column;
+  gap: 4px;
+}
+
+.icon-btn {
+  display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 20px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #5F6368;
+  transition: background-color 0.2s;
 }
 
-.main-content h1 {
-  margin-bottom: 8px;
+.icon-btn:hover {
+  background: #E8EAED;
+}
+
+/* Email Container */
+.email-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  width: 100%;
+}
+
+/* Email Header */
+.email-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.email-subject {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.email-subject h1 {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.label {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.label.external {
+  background: #E3F2FD;
+  color: #1976D2;
+  border: 1px solid #90CAF9;
+}
+
+.label.inbox {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid #DADCE0;
+}
+
+.email-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* Sender Info */
+.sender-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #E0E0E0;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7C9ED9, #5C7CBA);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.sender-details {
+  flex: 1;
+}
+
+.sender-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sender-name strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sender-email {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.recipient {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.dropdown-arrow {
+  font-size: 8px;
+  margin-left: 4px;
+}
+
+.email-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.date {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.meta-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* Email Body - SUPERHANDS Styled */
+.email-body {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background: var(--superhands-dark);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dot pattern background */
+.email-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #333 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.email-content {
+  position: relative;
+  z-index: 1;
+  background: var(--superhands-card);
+  border: 1px solid var(--superhands-border);
+  border-radius: 16px;
+  padding: 48px 64px;
+  text-align: center;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.superhands-logo {
+  width: 36px;
+  height: 36px;
+  background: var(--superhands-orange);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  color: white;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--superhands-orange);
+  letter-spacing: 1px;
+}
+
+.invite-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 16px;
+}
+
+.invite-text {
+  font-size: 16px;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.cta-button {
+  background: var(--superhands-orange);
+  color: white;
+  border: none;
+  padding: 16px 48px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  margin-bottom: 32px;
+}
+
+.cta-button:hover {
+  background: #EA6B0B;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.3);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+.disclaimer {
+  font-size: 13px;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .email-container {
+    padding: 12px;
+  }
+
+  .email-subject h1 {
+    font-size: 18px;
+  }
+
+  .sender-info {
+    flex-wrap: wrap;
+  }
+
+  .email-meta {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+  .email-content {
+    padding: 32px 24px;
+  }
+
+  .invite-title {
+    font-size: 24px;
+  }
 }
